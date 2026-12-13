@@ -22,6 +22,11 @@ li{margin-bottom:.6rem}
 .note{opacity:.85;font-size:1rem}
 footer{text-align:center;padding:3rem 1rem;opacity:.8}
 a{color:#ffd6a0}
+
+form{display:grid;gap:1rem;margin-top:1.5rem}
+label{font-size:1.05rem}
+input,textarea,select{width:100%;padding:.9rem;border-radius:10px;border:1px solid #6b4a7a;background:#fff8ee;color:#241433;font-size:1.05rem;font-family:inherit}
+button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a1234;font-size:1.25rem;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -46,6 +51,26 @@ a{color:#ffd6a0}
 <li>歌词确认后 24 小时内交付成品。</li>
 </ol>
 <p class="note">用现代制作工具完成，每句歌词都有真人把关。交付后歌曲为定版；若风格与你所选明显不符，免费重做一次。</p>
+</section>
+
+<section id="order">
+<h2>讲你的故事</h2>
+<p>填完直接进我们的邮箱。我们会回邮件发歌词给你确认。先不用付款——歌词确认后再付。</p>
+<form action="https://formsubmit.co/firstvoteguy@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="RootBro Studio custom song request (中文)">
+<input type="hidden" name="_next" value="https://rootbro.com/studio/zh/#thanks">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none">
+<label>你的名字<input name="name" required></label>
+<label>你的邮箱<input type="email" name="email" required></label>
+<label>这首歌为谁而作？（名字和关系）<input name="for_whom" required></label>
+<label>你的故事——怎么相识、最难忘的记忆、只有你们懂的梗<textarea name="story" rows="6" required></textarea></label>
+<label>心情与场合 + 需要日期<input name="mood_occasion_date" placeholder="纪念日 / 婚礼 / 怀念 / 思念某人——以及日期" required></label>
+<label>选档<select name="tier"><option>基础版 — 2首MP3 $29</option><option>高级版 — 2首MP3+歌词MV $59</option></select></label>
+<label>歌词里必须出现的词（可选）<input name="must_words"></label>
+<button type="submit">发送我的故事</button>
+</form>
+<p class="note" id="thanks">发送后留意邮箱——先收到歌词确认。</p>
 </section>
 <footer><a href="../">English</a> · RootBro Studio · AIBC International LLC · <a href="/">rootbro.com</a></footer>
 </body>
