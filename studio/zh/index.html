@@ -54,24 +54,51 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 </section>
 
 <section id="order">
-<h2>讲你的故事</h2>
-<p>填完直接进我们的邮箱。我们会回邮件发歌词给你确认。先不用付款——歌词确认后再付。</p>
+<h2>在这里下单</h2>
+<p>你的订单号：<strong id="order_no_display" style="color:#ffd6a0"></strong></p>
+<p id="paid_note" style="display:none;color:#9fe8a9">付款已收到——在下面讲你的故事，订单号已自动填好。</p>
+<p>第一步：付款选档（信用卡 / Apple Pay / Google Pay）。第二步：讲你的故事。我们用订单号对上付款和故事，回邮件发歌词确认，确认后24小时内交付。</p>
+<div class="tiers">
+<div class="card"><div class="price">$29</div><p><strong>基础版</strong> — 2首MP3</p><button type="button" onclick="pay('basic')">付 $29</button></div>
+<div class="card hot"><div class="price">$59</div><p><strong>高级版</strong> — 2首MP3+歌词MV</p><button type="button" onclick="pay('premium')">付 $59</button></div>
+</div>
 <form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST">
-<input type="hidden" name="_subject" value="RootBro Studio custom song request (中文)">
+<input type="hidden" name="_subject" value="RootBro Studio WEB order (中文)">
 <input type="hidden" name="_next" value="https://rootbro.com/studio/zh/#thanks">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none">
+<input type="hidden" name="channel" value="web-zh">
+<label>订单号<input name="order_no" id="order_no_field" required readonly></label>
 <label>你的名字<input name="name" required></label>
-<label>你的邮箱<input type="email" name="email" required></label>
+<label>你的邮箱（与付款邮箱一致）<input type="email" name="email" required></label>
 <label>这首歌为谁而作？（名字和关系）<input name="for_whom" required></label>
 <label>你的故事——怎么相识、最难忘的记忆、只有你们懂的梗<textarea name="story" rows="6" required></textarea></label>
-<label>心情与场合 + 需要日期<input name="mood_occasion_date" placeholder="纪念日 / 婚礼 / 怀念 / 思念某人——以及日期" required></label>
-<label>选档<select name="tier"><option>基础版 — 2首MP3 $29</option><option>高级版 — 2首MP3+歌词MV $59</option></select></label>
+<label>心情与场合 + 需要日期<input name="mood_occasion_date" required></label>
+<label>已付档位<select name="tier"><option>基础版 — 2首MP3 $29</option><option>高级版 — 2首MP3+歌词MV $59</option></select></label>
 <label>歌词里必须出现的词（可选）<input name="must_words"></label>
 <button type="submit">发送我的故事</button>
 </form>
-<p class="note" id="thanks">发送后留意邮箱——先收到歌词确认。</p>
+<p class="note" id="thanks">在 Etsy 买的？请用 Etsy 消息里给的买家页，不要在这里重复付款。</p>
 </section>
 <footer><a href="../">English</a> · RootBro Studio · AIBC International LLC · <a href="/">rootbro.com</a></footer>
+<script>
+// RootBro web order: generate order number, carry it into Stripe payment + story form
+var PAY_LINKS={basic:"",premium:""}; // Stripe Payment Links go here
+function genOrder(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+ var code="";var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+ for(var i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+ return "RB-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+code;}
+var params=new URLSearchParams(location.search);
+var orderNo=params.get("paid")||localStorage.getItem("rb_order")||genOrder();
+localStorage.setItem("rb_order",orderNo);
+document.getElementById("order_no_display").textContent=orderNo;
+document.getElementById("order_no_field").value=orderNo;
+if(params.get("paid")){document.getElementById("paid_note").style.display="block";}
+function pay(tier){var link=PAY_LINKS[tier];
+ if(link){location.href=link+"?client_reference_id="+encodeURIComponent(orderNo);}
+ else{location.href="mailto:admin@aibcusa.com?subject="+encodeURIComponent("RootBro Studio order "+orderNo+" ("+tier+")")+"&body="+encodeURIComponent("Hi, I would like to order ("+tier+"). My order number is "+orderNo+". Please send me the payment link.");}}
+</script>
 </body>
+</html>
+
 </html>
