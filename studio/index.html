@@ -88,7 +88,7 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 
 <script>
 // RootBro web order: generate order number, carry it into Stripe payment + story form
-var PAY_LINKS={basic:"",premium:""}; // Stripe Payment Links go here
+var PAY_LINKS={basic:"https://buy.stripe.com/28EfZhdu64TU1Jp3qZ73G00",premium:"https://buy.stripe.com/8x200j9dQ1HIewbbXv73G01"}; // Stripe Payment Links go here
 function genOrder(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
  var code="";var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
  for(var i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
