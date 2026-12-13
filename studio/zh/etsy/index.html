@@ -57,7 +57,7 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 <section id="order">
 <h2>Etsy买家：讲你的故事</h2>
 <p>你已在 Etsy 付款——不要重复付。填收据上的 Etsy 订单号，再讲故事。我们对上订单后回歌词确认，确认后24小时内经 Etsy 消息交付。</p>
-<form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST">
+<form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="RootBro Studio ETSY order (中文)">
 <input type="hidden" name="_next" value="https://rootbro.com/studio/zh/etsy/#thanks">
 <input type="hidden" name="_captcha" value="false">
@@ -71,6 +71,7 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 <label>心情与场合 + 需要日期<input name="mood_occasion_date" required></label>
 <label>已购档位<select name="tier"><option>基础版 — 2首MP3 $29</option><option>高级版 — 2首MP3+歌词MV $59</option></select></label>
 <label>歌词里必须出现的词（可选）<input name="must_words"></label>
+<label>照片或音频（可选，高级版/定制场景用）<input type="file" name="attachment" accept="image/*,audio/*"></label>
 <button type="submit">发送我的故事</button>
 </form>
 <p class="note" id="thanks">还没在 Etsy 下单？请回 Studio 主页下单。</p>
