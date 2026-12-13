@@ -58,24 +58,50 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 </section>
 
 <section id="order">
-<h2>Tell your story</h2>
-<p>Fill this in and it lands in our inbox. We reply by email with the lyrics to approve. No payment yet — payment after you approve the lyrics.</p>
+<h2>Order here</h2>
+<p>Your order number: <strong id="order_no_display" style="color:#ffd6a0"></strong></p>
+<p id="paid_note" style="display:none;color:#9fe8a9">Payment received — now tell your story below and keep your order number in the form.</p>
+<p>Step 1: pay for your tier (card, Apple Pay, Google Pay). Step 2: tell your story. We match payment and story by your order number, reply with lyrics to approve, and deliver within 24 hours of lyric approval.</p>
+<div class="tiers">
+<div class="card"><div class="price">$29</div><p><strong>Basic</strong> — 2 MP3 versions</p><button type="button" onclick="pay('basic')">Pay $29</button></div>
+<div class="card hot"><div class="price">$59</div><p><strong>Premium</strong> — 2 MP3s + lyric video</p><button type="button" onclick="pay('premium')">Pay $59</button></div>
+</div>
 <form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST">
-<input type="hidden" name="_subject" value="RootBro Studio custom song request">
+<input type="hidden" name="_subject" value="RootBro Studio WEB order">
 <input type="hidden" name="_next" value="https://rootbro.com/studio/#thanks">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none">
+<input type="hidden" name="channel" value="web">
+<label>Order number<input name="order_no" id="order_no_field" required readonly></label>
 <label>Your name<input name="name" required></label>
-<label>Your email<input type="email" name="email" required></label>
+<label>Your email (same as payment email)<input type="email" name="email" required></label>
 <label>Who is this song for? (name and relationship)<input name="for_whom" required></label>
 <label>Your story — how you met, favorite memory, inside jokes<textarea name="story" rows="6" required></textarea></label>
-<label>Mood and occasion + date needed by<input name="mood_occasion_date" placeholder="Anniversary / wedding / memorial / missing someone — and the date" required></label>
-<label>Choose your tier<select name="tier"><option>Basic — 2 MP3 versions $29</option><option>Premium — 2 MP3s + lyric video $59</option></select></label>
-<label>Names or words that MUST appear in the lyrics (optional)<input name="must_words"></label>
+<label>Mood and occasion + date needed by<input name="mood_occasion_date" required></label>
+<label>Tier paid<select name="tier"><option>Basic — 2 MP3 versions $29</option><option>Premium — 2 MP3s + lyric video $59</option></select></label>
+<label>Names or words that MUST appear (optional)<input name="must_words"></label>
 <button type="submit">Send my story</button>
 </form>
-<p class="note" id="thanks">After sending, watch your email — lyrics for approval come first.</p>
+<p class="note" id="thanks">Bought on Etsy instead? Use the Etsy buyer page linked in your Etsy messages — do not pay again here.</p>
 </section>
 <footer><a href="zh/">中文</a> · RootBro Studio · AIBC International LLC · <a href="/">rootbro.com</a></footer>
+
+<script>
+// RootBro web order: generate order number, carry it into Stripe payment + story form
+var PAY_LINKS={basic:"",premium:""}; // Stripe Payment Links go here
+function genOrder(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+ var code="";var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+ for(var i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+ return "RB-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+code;}
+var params=new URLSearchParams(location.search);
+var orderNo=params.get("paid")||localStorage.getItem("rb_order")||genOrder();
+localStorage.setItem("rb_order",orderNo);
+document.getElementById("order_no_display").textContent=orderNo;
+document.getElementById("order_no_field").value=orderNo;
+if(params.get("paid")){document.getElementById("paid_note").style.display="block";}
+function pay(tier){var link=PAY_LINKS[tier];
+ if(link){location.href=link+"?client_reference_id="+encodeURIComponent(orderNo);}
+ else{location.href="mailto:admin@aibcusa.com?subject="+encodeURIComponent("RootBro Studio order "+orderNo+" ("+tier+")")+"&body="+encodeURIComponent("Hi, I would like to order ("+tier+"). My order number is "+orderNo+". Please send me the payment link.");}}
+</script>
 </body>
 </html>
