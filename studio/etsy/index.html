@@ -61,7 +61,7 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 <section id="order">
 <h2>Etsy buyers: tell your story</h2>
 <p>You already paid on Etsy — do not pay again. Enter your Etsy order number exactly as shown in your Etsy receipt, then your story. We match it to your Etsy order, reply with lyrics to approve, and deliver through Etsy messages within 24 hours of lyric approval.</p>
-<form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST">
+<form action="https://formsubmit.co/794e79b9cbab2fd81d3db9db2f3d042e" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="RootBro Studio ETSY order">
 <input type="hidden" name="_next" value="https://rootbro.com/studio/etsy/#thanks">
 <input type="hidden" name="_captcha" value="false">
@@ -75,6 +75,7 @@ button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a12
 <label>Mood and occasion + date needed by<input name="mood_occasion_date" required></label>
 <label>Tier you bought<select name="tier"><option>Basic — 2 MP3 versions $29</option><option>Premium — 2 MP3s + lyric video $59</option></select></label>
 <label>Names or words that MUST appear (optional)<input name="must_words"></label>
+<label>Photos or audio for your video (optional, Premium/custom only)<input type="file" name="attachment" accept="image/*,audio/*"></label>
 <button type="submit">Send my story</button>
 </form>
 <p class="note" id="thanks">No Etsy order yet? Order on the main Studio page instead.</p>
