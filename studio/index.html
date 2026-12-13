@@ -23,6 +23,11 @@ li{margin-bottom:.6rem}
 .note{opacity:.85;font-size:1rem}
 footer{text-align:center;padding:3rem 1rem;opacity:.8}
 a{color:#ffd6a0}
+
+form{display:grid;gap:1rem;margin-top:1.5rem}
+label{font-size:1.05rem}
+input,textarea,select{width:100%;padding:.9rem;border-radius:10px;border:1px solid #6b4a7a;background:#fff8ee;color:#241433;font-size:1.05rem;font-family:inherit}
+button{padding:1.1rem;border:0;border-radius:12px;background:#ffd6a0;color:#2a1234;font-size:1.25rem;font-weight:bold;cursor:pointer}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"RootBro Studio Custom Love Song","provider":{"@type":"Organization","name":"RootBro Studio"},"description":"Cinematic narrative love songs for anniversaries, memorials and missing someone.","offers":[{"@type":"Offer","name":"Basic 2 MP3 versions","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Premium 2 MP3s plus lyric video","price":"59","priceCurrency":"USD"}]}
@@ -50,6 +55,26 @@ a{color:#ffd6a0}
 <li>Get your song within 24 hours of lyric approval.</li>
 </ol>
 <p class="note">Crafted with modern production tools and a human ear on every lyric. After delivery, songs are final; if the style is clearly wrong versus what you chose, it is redone once.</p>
+</section>
+
+<section id="order">
+<h2>Tell your story</h2>
+<p>Fill this in and it lands in our inbox. We reply by email with the lyrics to approve. No payment yet — payment after you approve the lyrics.</p>
+<form action="https://formsubmit.co/firstvoteguy@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="RootBro Studio custom song request">
+<input type="hidden" name="_next" value="https://rootbro.com/studio/#thanks">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none">
+<label>Your name<input name="name" required></label>
+<label>Your email<input type="email" name="email" required></label>
+<label>Who is this song for? (name and relationship)<input name="for_whom" required></label>
+<label>Your story — how you met, favorite memory, inside jokes<textarea name="story" rows="6" required></textarea></label>
+<label>Mood and occasion + date needed by<input name="mood_occasion_date" placeholder="Anniversary / wedding / memorial / missing someone — and the date" required></label>
+<label>Choose your tier<select name="tier"><option>Basic — 2 MP3 versions $29</option><option>Premium — 2 MP3s + lyric video $59</option></select></label>
+<label>Names or words that MUST appear in the lyrics (optional)<input name="must_words"></label>
+<button type="submit">Send my story</button>
+</form>
+<p class="note" id="thanks">After sending, watch your email — lyrics for approval come first.</p>
 </section>
 <footer><a href="zh/">中文</a> · RootBro Studio · AIBC International LLC · <a href="/">rootbro.com</a></footer>
 </body>
